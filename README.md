@@ -383,7 +383,7 @@ npm run dev
 
 Open [the local workspace](http://127.0.0.1:4173/workspace.html). The [Start page](http://127.0.0.1:4173/) updates as you edit values. The [API reference](http://127.0.0.1:4173/api.html) describes the methods. The [workspace guide](docs/editor.md) covers gestures, conflict recovery, and editable code.
 
-`npm run build` writes the production site to `site/dist/`. Pushes to `main` deploy the site to GitHub Pages. To consume the library elsewhere, run `npm pack` after building the extensions, then install the resulting tarball in the consuming project. Diagram and physics consumers need the optional peers `elkjs` and `@dimforge/rapier2d-compat` respectively. [Packaging details](docs/packaging.md)
+`npm run build` writes the production site to `site/dist/`. It needs the generated assets from `npm run build:extensions` and stops with that instruction when they are missing. Pushes to `main` deploy the site to GitHub Pages. To consume the library elsewhere, run `npm pack` after building the extensions, then install the resulting tarball in the consuming project. Diagram and physics consumers need the optional peers `elkjs` and `@dimforge/rapier2d-compat` respectively. [Packaging details](docs/packaging.md)
 
 ## Verify
 

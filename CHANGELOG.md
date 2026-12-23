@@ -12,6 +12,7 @@ All notable changes to `@johnhenry/constrain`. Each release lists breaking chang
 
 ### Fixed
 
+- `npm run build` on a checkout without the generated geometry assets stops at the start and names the missing step (`npm run build:extensions`) and its toolchain, instead of ending in a Rollup "Could not resolve ../dist/geometry/constrain_geometry.js" error. `npm run build:extensions` says so when `cargo` or `wasm-bindgen` is not on PATH, or when the `wasm-bindgen` CLI is not the pinned 0.2.126.
 - The Compare demo page no longer reports an unhandled rejection when the browser skips a view transition ([#56](https://github.com/johnhenry/constrain/issues/56)).
 
 ## 0.3.1 — wider optional Rapier range (2026-12-15)
