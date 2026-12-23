@@ -1,6 +1,6 @@
 # Learn Constrain
 
-Install with `npm install @johnhenry/constrain` (Node.js 26 or later; see [installation and packaging](packaging.md)), then start with the [two-way temperature converter](../README.md#let-either-field-lead). The README has a [table of the entry points](../README.md#entry-points).
+Install with `npm install @johnhenry/constrain` (Node.js 26 or later; see [installation and packaging](packaging.md)), then start with the [two-way temperature converter](https://opensource.johnhenry.me/constrain/getting-started/#let-either-field-lead). The README has a [table of the entry points](../README.md#entry-points).
 
 ## Build an editable model
 
@@ -29,7 +29,7 @@ For typed projects, follow the [TypeScript guide](typescript.md) for inference, 
 
 ## Reference and maintenance
 
-[Shared contract](shared-contract.md) (rectangles, spaces and failures shared with Window Algebra and ecmanim) · [Method reference](https://johnhenry.github.io/constrain/api.html) · [TypeScript declarations](../model/index.d.mts) · [Compatibility matrix](compatibility.md) · [Benchmarks](benchmarks.md) · [Demo site](site.md) · [Migrating to 0.2.0](migration/0.2.0.md)
+[Shared contract](shared-contract.md) (rectangles, spaces and failures shared with Window Algebra and ecmanim) · [API reference](api.md) · [TypeScript declarations](../model/index.d.mts) · [Compatibility matrix](compatibility.md) · [Benchmarks](benchmarks.md) · [Demo site](site.md) · [Migrating to 0.2.0](migration/0.2.0.md) · [Migrating to 0.3.0](migration/0.3.0.md)
 
 After building the geometry assets and installing Playwright Chromium, run `npm run test:guides` to execute the JavaScript examples from the four solver guides.
 

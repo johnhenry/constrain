@@ -4,6 +4,16 @@ All notable changes to `@johnhenry/constrain`. Each release lists breaking chang
 
 ## Unreleased
 
+### Documentation
+
+- A generated [API reference](docs/api.md) with the guides (`npm run docs:api`), and [migration notes for 0.3.0](docs/migration/0.3.0.md).
+- `docs/model.md` no longer says derived edges and centers cannot be edited: `layout.edit(expression, number)` accepts them.
+- `docs/compatibility.md` states the current Window Algebra peer range, `docs/shared-contract.md` names the current versions, the ecmanim text-reflow link resolves, and the first example in `docs/sync.md` runs as written.
+
+### Fixed
+
+- The Compare demo page no longer reports an unhandled rejection when the browser skips a view transition ([#56](https://github.com/johnhenry/constrain/issues/56)).
+
 ## 0.3.1 — wider optional Rapier range (2026-12-15)
 
 ### Changed

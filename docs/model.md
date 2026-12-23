@@ -34,7 +34,7 @@ Three structural types describe geometry. Each defaults to numbers, and `T` chan
 
 - **Axes:** `x` is horizontal, `y` is vertical, both measured from the top-left of the container. Layouts do not flip for right-to-left writing; `left` always means the smaller `x`.
 - **Dimensions:** `width` and `height`. A resize patch accepts only these two.
-- **Edges and centers:** `left`, `top`, `right`, `bottom`, `centerX`, `centerY`. They are read-only references for use in rules. You cannot edit one directly; edit `x`, `y`, `width` or `height`, or add a rule on the edge.
+- **Edges and centers:** `left`, `top`, `right`, `bottom`, `centerX`, `centerY`. They are read-only references: use them in rules, or pass one to `layout.edit(expression, number)` to move or resize the object so that the edge or center lands on that number (see [editing policy](#editing-policy)). They are not patch keys: `layout.edit('photo', { right: 200 })` is rejected.
 - **Inset:** `createLayout({ inset })` is one number, the minimum distance between every object and the container edge on all four sides. There is no per-side inset type yet. When one is added it will be named `Insets<T>` with the keys `top`, `right`, `bottom` and `left`, matching Window Algebra. `minSize` is the minimum `width` and `height`.
 - **Corners:** not exposed. Combine an x edge with a y edge, such as `right` with `bottom`.
 
