@@ -8,12 +8,15 @@ import { hostSync, joinSync, fromPort } from '@johnhenry/constrain/sync';
 import { readValues } from '@johnhenry/constrain/core';
 
 // Tab A: the editor owns the model.
-const layout = createLayout({ /* ... */ });
+const layout = createLayout({
+  bounds: { width: 640, height: 360 },
+  objects: { photo: { x: 24, y: 24, width: 240, height: 160 } }
+});
 const host = hostSync(layout, { transport: fromPort(new BroadcastChannel('design')) });
 
 // Tab B or a worker: a read-only view.
 const view = joinSync({ transport: fromPort(new BroadcastChannel('design')) });
-view.subscribe(state => draw(readValues(state)));
+view.subscribe(state => console.log(readValues(state).photo));
 
 layout.edit('photo', { x: 80 });   // the view follows
 host.heartbeat();                  // call on your own schedule; see "Gaps"

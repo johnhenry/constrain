@@ -4,7 +4,7 @@
 
 Constrain manages bidirectional numeric state in JavaScript. When someone trims a clip, changes its duration or moves the end time, the same equation keeps the three fields consistent. No paired change handlers or browser required.
 
-[Try the live examples](https://johnhenry.github.io/constrain/) · [Workspace](https://johnhenry.github.io/constrain/workspace.html) · [Open the solver lab](https://johnhenry.github.io/constrain/extensions.html) · [Explore the API](https://johnhenry.github.io/constrain/api.html)
+[Try the live examples](https://johnhenry.github.io/constrain/) · [Workspace](https://johnhenry.github.io/constrain/workspace.html) · [Open the solver lab](https://johnhenry.github.io/constrain/extensions.html) · [Explore the API](https://johnhenry.github.io/constrain/api.html) · [Constraint Loom playground](https://opensource.johnhenry.me/orrery/#/constrain)
 
 Use CSS for ordinary flow, responsive sizing, and one-way color derivation. Constrain is useful when someone can edit either end of a relationship. For example, resizing a caption can resize its photo, move the caption to preserve a gap, and keep both inside the canvas. The application decides how to render the result.
 
