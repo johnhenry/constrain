@@ -319,6 +319,16 @@ try{for(const [name,type]of Object.entries({chromium,firefox,webkit}).filter(([k
   assert.deepEqual(errors,[]);
   console.log(`${name}: both modes, real gestures, snapping, inspector, recovery, groups and cleanup`);
 
+  // ---- a skipped view transition is not a page error (constrain#56)
+  const skipping=await browser.newPage({viewport:{width:1440,height:1100}}),skipErrors=[];skipping.on('pageerror',e=>{if(!sandboxProbe.test(e.message))skipErrors.push(e.message);});
+  await skipping.addInitScript(()=>{const start=Document.prototype.startViewTransition;if(!start)return;globalThis.skippedTransitions=0;Document.prototype.startViewTransition=function(update){const transition=start.call(this,update);globalThis.skippedTransitions+=1;transition.skipTransition();return transition;};});
+  await skipping.goto(url);await skipping.waitForFunction(()=>globalThis.compareDemo&&document.querySelector('#desk').dataset.ready==='true');await skipping.waitForLoadState('networkidle');
+  await skipping.click('#preview-mode');await settle(skipping);await skipping.waitForTimeout(200);
+  if(await skipping.evaluate(()=>'startViewTransition' in Document.prototype))assert.ok(await skipping.evaluate(()=>skippedTransitions)>0,'a transition was started and skipped');
+  assert.equal(await skipping.evaluate(()=>compareDemo.wm.getState().windows.preview.mode),'tiled','the commit still applies');
+  assert.deepEqual(skipErrors,[]);
+  await skipping.close();
+
   // ---- reduced motion and narrow screens (a fresh page)
   const calm=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const calmErrors=[];calm.on('pageerror',e=>calmErrors.push(e.message));

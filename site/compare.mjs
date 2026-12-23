@@ -19,6 +19,9 @@ surfaces.set('editor',panes.surfaces.editor).set('preview',panes.surfaces.previe
 root.style.width=`${$('#stage-width').value}px`;
 const floating=floatingWindows({stage:null});
 floating.stage.observe(root);
+// A skipped view transition (a viewport resize during a commit) rejects `ready`; the DOM update still runs.
+const startViewTransition=document.startViewTransition?.bind(document);
+if(startViewTransition)document.startViewTransition=update=>{const transition=startViewTransition(update);transition.ready.catch(()=>{});return transition;};
 const renderer=createDomRenderer({root,surfaceFor:surfaces,chrome:true,animate:reduced?false:{duration:120}});
 let refusal=null,inspector=null;
 const wm=createWindowManager({policies:floating.policies,extensionData:floating.extensionData,renderer,schedule:createFrameScheduler(),
