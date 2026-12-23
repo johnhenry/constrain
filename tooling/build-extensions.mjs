@@ -1,8 +1,14 @@
 import { spawnSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
+import { WASM_BINDGEN_VERSION, toolchainHelp } from './geometry-assets.mjs';
 const root = new URL('../', import.meta.url);
-const run = (command,args) => { const result=spawnSync(command,args,{cwd:root,stdio:'inherit'});if(result.error)throw result.error;if(result.status!==0)throw new Error(`${command} failed`); };
+const fail = (message) => { console.error(message); process.exit(1); };
+const run = (command,args) => { const result=spawnSync(command,args,{cwd:root,stdio:'inherit'});if(result.error?.code==='ENOENT')fail(`build:extensions: \`${command}\` is not on PATH.\n${toolchainHelp}`);if(result.error)throw result.error;if(result.status!==0)throw new Error(`${command} failed`); };
+const cli=spawnSync('wasm-bindgen',['--version'],{encoding:'utf8'});
+if(cli.error?.code==='ENOENT')fail(`build:extensions: \`wasm-bindgen\` is not on PATH.\n${toolchainHelp}`);
+const cliVersion=cli.stdout?.trim().split(/\s+/)[1];
+if(cliVersion!==WASM_BINDGEN_VERSION)fail(`build:extensions: wasm-bindgen ${cliVersion??'(unknown version)'} is on PATH, but the crate is pinned to ${WASM_BINDGEN_VERSION} and the two must match.\n${toolchainHelp}`);
 run('cargo',['build','--manifest-path','extensions/rust/Cargo.toml','--locked','--release','--target','wasm32-unknown-unknown']);
 await mkdir(new URL('dist/geometry/',root),{recursive:true});
 run('wasm-bindgen',['--target','web','--out-dir','dist/geometry','--out-name','constrain_geometry','extensions/rust/target/wasm32-unknown-unknown/release/constrain_geometry.wasm']);
