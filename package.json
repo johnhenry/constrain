@@ -92,6 +92,7 @@
     "prepack": "node tooling/package-check.mjs",
     "test:package": "node tests/package.mjs",
     "licenses": "node tooling/notices.mjs",
+    "docs:api": "node tooling/api-markdown.mjs",
     "build:extensions": "node tooling/build-extensions.mjs",
     "test:extensions": "cargo test --manifest-path extensions/rust/Cargo.toml && node --test tests/extensions.test.mjs tests/extension-scene.test.mjs && node tests/extensions-browser.mjs",
     "test:package:extensions": "node tests/package-extensions.mjs",
