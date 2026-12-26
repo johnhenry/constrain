@@ -4,7 +4,7 @@ Constrain, [Window Algebra](https://github.com/johnhenry/window-algebra) and [ec
 
 No library imports another and there is no shared package. The contract is a convention in structural types: any object with the right fields is accepted, and each library carries its own copy of the types ([decision 0001](https://github.com/johnhenry/constrain/blob/main/docs/decisions/0001-shared-geometry-utilities.md)). A small machine-readable summary, [`shared-contract.json`](https://github.com/johnhenry/constrain/blob/main/docs/shared-contract.json), is checked by Constrain's tests against its own constants.
 
-This page covers the versions Constrain 0.3.1, Window Algebra 0.4.0 and ecmanim 0.20.0.
+This page covers the versions Constrain 0.3.2, Window Algebra 0.5.0 and ecmanim 0.20.0.
 
 ## Points, sizes and rectangles
 

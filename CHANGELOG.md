@@ -4,6 +4,12 @@ All notable changes to `@johnhenry/constrain`. Each release lists breaking chang
 
 ## Unreleased
 
+## 0.3.2 — wider optional Window Algebra range (2026-12-26)
+
+### Changed
+
+- The optional `@johnhenry/window-algebra` peer range is `^0.3.0 || ^0.4.0 || ^0.5.0` (was `^0.3.0 || ^0.4.0`). Window Algebra 0.5.0 no longer finds a handler, layout or modifier that a registry only inherits; Constrain passes none like that, and its suite and package tests run against 0.4.0 and 0.5.0. Nothing to change in an app that uses Constrain with it, unless your own registries inherit entries.
+
 ### Documentation
 
 - A generated [API reference](docs/api.md) with the guides (`npm run docs:api`), and [migration notes for 0.3.0](docs/migration/0.3.0.md).
